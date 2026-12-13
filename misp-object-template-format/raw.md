@@ -153,10 +153,11 @@ The optional `categories` field is a JSON array of unique strings.
 Each entry **MUST** name a MISP Attribute category. Template authors
 **SHOULD** list only categories allowed for the `misp-attribute` type
 by the intended MISP version. The directory schema checks category
-names independently of the type. Some published templates list
-combinations that MISP 3.0 rejects when validating an attribute. For
-example, `domain-ip` lists `External analysis` for its `port`
-relation, whereas MISP 3.0 allows `port` under `Network activity`.
+names independently of the type. For example, the `domain-ip`
+template bundled with MISP 3.0.0 [@?MISP-O-3] listed both
+`Network activity` and `External analysis` for its `port` relation.
+MISP 3.0 accepts the first choice and rejects the second. Version
+12 of the template lists only `Network activity`.
 Use the MISP instance's `attributes/describeTypes` endpoint to check
 allowed category and type combinations. When the list is absent or
 empty, MISP 3.0 derives category choices from the type.
@@ -423,6 +424,30 @@ The live directory evolves independently of the MISP release
 schedule. For the templates and relationship vocabulary shipped
 with MISP 3.0.0, use the catalogue revision pinned by that release
 [@?MISP-3] [@?MISP-O-3].
+
+## Scope of the Template Directory
+
+The MISP 3.0.0 catalogue [@?MISP-O-3] contains 504 templates across
+15 meta-categories. The table gives the number of templates in each
+meta-category and a selection of their names.
+
+| Meta-category | Count | Example templates |
+|---------------|------:|-------------------|
+| misc | 276 | `credential`, `incident`, `yara` |
+| network | 90 | `domain-ip`, `email`, `x509` |
+| followthemoney | 51 | `ftm-Company`, `ftm-Ownership` |
+| file | 44 | `file`, `elf`, `pe`, `ai-sbom` |
+| financial | 9 | `bank-account`, `credit-card` |
+| vulnerability | 9 | `vulnerability`, `epss-score` |
+| climate | 6 | `scrippsco2-co2-daily` |
+| threat-hunting | 4 | `threat-hunt-query` |
+| health | 3 | `covid19-csse-daily-report` |
+| detection | 2 | `prompt-injection-observation` |
+| internal | 2 | `diamond`, `target-system` |
+| iot | 2 | `iot-device`, `iot-firmware` |
+| marine | 2 | `ais`, `ais-observation` |
+| mobile | 2 | `phone-number` |
+| transport | 2 | `drone-rid-observation` |
 
 # Acknowledgements
 
